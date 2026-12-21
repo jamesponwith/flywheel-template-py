@@ -16,13 +16,14 @@ Operate → Learn.
 - No new dependency without an ADR justifying it.
 - Test-first; parametrized tests (`pytest.mark.parametrize` — see `test_main.py` for the shape).
 - Deliberate shortcuts get a `# ponytail:` comment naming the ceiling and the upgrade path.
+- Every edit to a `.py` file is checked on the spot (ruff format + ruff check,
+  `tools/flywheel/post-edit.sh`); a failure comes back to you before the next edit.
 - Pre-commit (lefthook) runs ruff format, ruff check, pytest — keep the whole hook under 10s.
 
 ## Commit protocol
 
 - Small commits, imperative subject, reference the bead ID: `bd-12: add retry backoff`.
 - Never bypass a failing pre-commit hook. If a gate gets skipped twice, delete it or automate it.
-- Pre-push runs a local AI review (ponytail-review) — advisory findings, read them before opening the PR.
 - PRs merge only on a green Validate pipeline; the human is the final approver.
 - The beads database is the source of truth; `.beads/*.jsonl` are local exports, never committed.
   Run `bd dolt push` after closing beads so the durable copy on origin stays current.
@@ -51,7 +52,8 @@ Operate → Learn.
 - `/flywheel-next` is the unit of autonomous work: one bead, one worktree, one
   PR, then stop. "Could not finish" is a correct outcome — leave the bead open
   with a comment rather than papering over a red gate.
-- `/flywheel-review` runs the three-lens panel at pre-push and records every
-  finding, including rejected ones, in `.flywheel/review.jsonl`.
+- `/flywheel-review` runs the three-lens panel inside `/flywheel-next` (and on
+  demand) and records every finding, including rejected ones, in
+  `.flywheel/review.jsonl`. There is no pre-push review (agentic-flywheel ADR 0013).
 - Anything expected to take more than one session gets a design note in the
   bead's `--design` field first: signatures and boundaries, no prose (ADR 0008).

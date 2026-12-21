@@ -18,8 +18,8 @@ a template repo carrying the full personal agentic flywheel —
 
 - `CLAUDE.md` — agent conventions: intent sources, ponytail, uv-only tooling, test style
 - `SPEC.md` + `docs/adr/` — where intent lives (Intent)
-- `lefthook.yml` — pre-commit: ruff format, ruff check, pytest, <10s (Build);
-  pre-push: local AI review (Validate)
+- `lefthook.yml` — pre-commit: ruff format, ruff check, pytest, <10s (Build)
+- `tools/flywheel/post-edit.sh` — PostToolUse hook: ruff format + check on every `.py` file an agent edits (Build)
 - `.github/workflows/pr.yml` — ruff + pytest gate, no green no merge (Validate)
 - `.github/workflows/release.yml` — semver tag → GitHub Release with notes (Release)
 - `.github/workflows/learn.yml` — weekly DORA-lite snapshot to `docs/dora.json`,
