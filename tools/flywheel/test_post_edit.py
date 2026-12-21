@@ -28,6 +28,7 @@ def run(payload: dict) -> int:
         ("clean.py", "def add(a, b):\n    return a + b\n", 0),
         ("ugly.py", "def add( a,b ):\n  return a+b\n", 2),
         ("lint.py", "import os\n", 2),  # unused import: ruff check, not format
+        ("syntax.py", "def broken(:\n", 2),
         ("notes.md", "not python\n", 0),
     ],
 )
