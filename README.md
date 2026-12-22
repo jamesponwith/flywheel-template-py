@@ -19,6 +19,8 @@ a template repo carrying the full personal agentic flywheel —
 - `CLAUDE.md` — agent conventions: intent sources, ponytail, uv-only tooling, test style
 - `SPEC.md` + `docs/adr/` — where intent lives (Intent)
 - `lefthook.yml` — pre-commit: ruff format, ruff check, pytest, <10s (Build)
+- `tools/flywheel/push-guard.sh` — pre-push: refuses an agent's push to main or a tag; humans are never blocked (ADR 0003)
+- `tools/flywheel/outbox.sh` — how a builder hands over a change under `.claude/`, which it cannot write (ADR 0015)
 - `tools/flywheel/post-edit.sh` — PostToolUse hook: ruff format + check on every `.py` file an agent edits (Build)
 - `.github/workflows/pr.yml` — ruff + pytest gate, no green no merge (Validate)
 - `.github/workflows/release.yml` — semver tag → GitHub Release with notes (Release)
